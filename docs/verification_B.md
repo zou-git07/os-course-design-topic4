@@ -62,6 +62,5 @@
 
 修复后实测约 10 秒即完成一帧重组（`1/1 帧`、256 点），持续运行后截图显示 `4/6 帧`、CRC 错 0，波形曲线正常显示。
 
-待补充项：
 
-- 72 小时长稳测试期间网页端/云端数据截图：由负责长稳复测的成员补充，组员 B 不承担该段观测。
+长稳测试证据：72 小时分段累计有效测试由组员 Summerkk-Li 完成，证据包（7 份原始串口日志、daily JSONL/MD、events/monitor/alerts 日志、18 张截图、`FINAL_EVIDENCE.md`）与报告第七章见 PR #1（commit `ab57675`，合并提交 `fcd7524`）；最终截图 `logs/longrun/screenshots/2026-12-30_123710_final-complete.png`，最终快照 ONLINE、`dropped=0`、`alarm=0`、`frame=18084`。组员 B 未承担长稳期间观测。
