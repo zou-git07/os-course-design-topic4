@@ -1,0 +1,19 @@
+2026-12-24T13:08:43+08:00 slot=test-noauth 截图: 已生成，92628 字节
+2026-12-24T17:16:11+08:00 slot=cloud-restored 截图: 已生成，107345 字节
+2026-12-24T17:21:59+08:00 slot=resumed-online 截图: 已生成，131433 字节
+2026-12-24T18:01:30+08:00 slot=recovered-after-reboot 截图: 已生成，137324 字节
+2026-12-24T21:00:24+08:00 slot=2100 截图: 已生成，136473 字节
+2026-12-25T09:27:04+08:00 slot=0900 截图前 /api/live 预热失败: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。> | 截图: 未生成
+2026-12-25T09:30:59+08:00 slot=0900-retry 截图: 已生成，136529 字节
+2026-12-25T09:32:59+08:00 slot=resumed-after-pause 截图: 已生成，141039 字节
+2026-12-26T00:38:55+08:00 slot=recovered-after-reset 截图: 已生成，136963 字节
+2026-12-26T09:00:16+08:00 slot=0900 截图: 已生成，142313 字节
+2026-12-26T21:00:22+08:00 slot=2100 截图: 已生成，144172 字节
+2026-12-27T09:00:11+08:00 slot=0900 截图: 已生成，138102 字节
+2026-12-27T21:00:22+08:00 slot=2100 截图: 已生成，140766 字节
+2026-12-28T10:12:41+08:00 slot=0900 截图失败: TimeoutExpired(['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--disable-extensions', '--user-data-dir=D:\\DSH workspace\\os-course-design-topic4-longrun\\longrun\\edge_headless_profile', '--window-size=1280,2200', '--virtual-time-budget=12000', '--screenshot=D:\\DSH workspace\\os-course-design-topic4-longrun\\repo\\logs\\longrun\\screenshots\\2026-12-28_101241_0900.png', 'http://127.0.0.1:8088/'], 45)
+2026-12-28T21:00:13+08:00 slot=2100 截图: 已生成，139674 字节
+2026-12-29T12:28:41+08:00 slot=0900 截图: 已生成，107989 字节
+2026-12-29T21:31:32+08:00 slot=2100 截图: 已生成，140181 字节
+2026-12-30T11:02:29+08:00 slot=0900 截图前 /api/live 预热失败: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。> | 截图: 未生成
+2026-12-30T12:37:10+08:00 slot=final-complete 截图: 已生成，138723 字节

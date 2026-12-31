@@ -1,0 +1,471 @@
+2026-12-24T13:03:30+08:00 state initialized: phase=running effective=0
+2026-12-24T13:03:30+08:00 monitor start phase=running effective=0.0
+2026-12-24T13:03:30+08:00 serial opened COM5 @ 115200
+2026-12-24T13:03:32+08:00 [info] health_recovered: 数据流恢复正常 (中断 2.0s，该时段未计时)
+2026-12-24T13:03:33+08:00 [info] test_started: 开始有效计时：串口 pub_feat ok + mqtt_phase=3 均正常
+2026-12-24T13:10:07+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-24T13:10:23+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-24T13:10:23+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T14:00:02+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-24T14:00:53+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-24T17:06:40+08:00 monitor start phase=paused effective=3373.9
+2026-12-24T17:06:40+08:00 serial opened COM5 @ 115200
+2026-12-24T17:06:40+08:00 [warning] counter_reset: pub_ok_cnt 4620->0 (possible reboot)
+2026-12-24T17:08:16+08:00 serial read error: SerialException("ClearCommError failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-24T17:08:20+08:00 serial opened COM5 @ 115200
+2026-12-24T17:21:27+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-24T17:21:27+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T17:38:57+08:00 MONITOR CRASH:
+Traceback (most recent call last):
+  File "D:\DSH workspace\os-course-design-topic4-longrun\repo\tools\longrun_monitor.py", line 725, in main
+    save_state(st)
+    ~~~~~~~~~~^^^^
+  File "D:\DSH workspace\os-course-design-topic4-longrun\repo\tools\longrun_monitor.py", line 207, in save_state
+    atomic_write_json(STATE_PATH, st)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\DSH workspace\os-course-design-topic4-longrun\repo\tools\longrun_monitor.py", line 158, in atomic_write_json
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\DSH workspace\\os-course-design-topic4-longrun\\repo\\logs\\longrun\\state.json.tmp' -> 'D:\\DSH workspace\\os-course-design-topic4-longrun\\repo\\logs\\longrun\\state.json'
+
+2026-12-24T17:38:57+08:00 monitor stopped
+2026-12-24T17:39:31+08:00 [warning] monitor_restart: collector restarted; downtime is not counted
+2026-12-24T17:39:31+08:00 monitor start phase=running effective=4423.7
+2026-12-24T17:39:31+08:00 serial opened COM5 @ 115200
+2026-12-24T17:39:31+08:00 [warning] counter_reset: pub_ok_cnt 1271->0 (possible reboot)
+2026-12-24T17:39:35+08:00 [info] health_recovered: 数据流恢复正常 (中断 3.6s，该时段未计时)
+2026-12-24T17:39:35+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T17:55:31+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-24T17:55:47+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.6s)
+2026-12-24T17:59:23+08:00 monitor start phase=running effective=5379.6
+2026-12-24T17:59:23+08:00 serial opened COM5 @ 115200
+2026-12-24T18:00:54+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-24T18:01:02+08:00 [info] health_recovered: 数据流恢复正常 (中断 330.3s，该时段未计时)
+2026-12-24T18:01:02+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T19:34:49+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-24T19:35:04+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.4s)
+2026-12-24T19:45:05+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 616 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (617.8s)
+2026-12-24T19:55:05+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1216 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1218.2s)
+2026-12-24T20:05:05+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1816 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1818.5s)
+2026-12-24T20:06:13+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-24T20:06:20+08:00 [warning] counter_reset: pub_ok_cnt 6660->1 (possible reboot)
+2026-12-24T20:06:21+08:00 [info] health_recovered: 数据流恢复正常 (中断 1891.9s，该时段未计时)
+2026-12-24T20:06:21+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T22:19:43+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-24T22:19:58+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.8s)
+2026-12-24T22:20:13+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-24T22:20:20+08:00 [warning] counter_reset: pub_ok_cnt 9469->1 (possible reboot)
+2026-12-24T22:20:21+08:00 [info] health_recovered: 数据流恢复正常 (中断 37.6s，该时段未计时)
+2026-12-24T22:20:21+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-24T23:53:59+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-25T09:27:20+08:00 monitor start phase=paused effective=24626.2
+2026-12-25T09:28:00+08:00 serial opened COM5 @ 115200
+2026-12-25T09:28:08+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-25T09:32:39+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-25T09:32:39+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-25T10:08:39+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-25T10:08:39+08:00 [warning] valid_lost: 有效计时中断: serial closed
+2026-12-25T10:08:41+08:00 serial opened COM5 @ 115200
+2026-12-25T10:08:41+08:00 [info] health_recovered: 数据流恢复正常 (中断 2.3s，该时段未计时)
+2026-12-25T10:08:41+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-25T10:08:42+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=1 (expect 3)
+2026-12-25T10:08:48+08:00 [info] health_recovered: 数据流恢复正常 (中断 6.2s，该时段未计时)
+2026-12-25T10:08:48+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-25T10:08:48+08:00 [warning] counter_reset: pub_ok_cnt 2868->1 (possible reboot)
+2026-12-25T15:59:30+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.3s)
+2026-12-25T15:59:30+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-25T15:59:38+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-25T15:59:39+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 3->4）
+2026-12-25T15:59:44+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 4->5）
+2026-12-25T15:59:45+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=1 (expect 3)；ISR line stale (13.3s)；pub_feat ok stale (22.7s)
+2026-12-25T15:59:56+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 5->6）
+2026-12-25T16:00:01+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 6->7）
+2026-12-25T16:00:03+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 7->8）
+2026-12-25T16:00:04+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 8->9）
+2026-12-25T16:00:05+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 9->10）
+2026-12-25T16:00:06+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 10->11）
+2026-12-25T16:00:10+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 11->12）
+2026-12-25T16:00:11+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 12->13）
+2026-12-25T16:00:14+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 13->14）
+2026-12-25T16:00:15+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 14->15）
+2026-12-25T16:00:17+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 15->16）
+2026-12-25T16:00:20+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 16->17）
+2026-12-25T16:00:24+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 17->18）
+2026-12-25T16:00:27+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 18->19）
+2026-12-25T16:00:32+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 19->20）
+2026-12-25T16:00:41+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 20->21）
+2026-12-25T16:00:44+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 21->22）
+2026-12-25T16:00:52+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 22->23）
+2026-12-25T16:00:57+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 23->24）
+2026-12-25T16:01:01+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 24->25）
+2026-12-25T16:01:05+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 25->26）
+2026-12-25T16:01:08+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 26->27）
+2026-12-25T16:01:11+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 27->28）
+2026-12-25T16:01:15+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 28->29）
+2026-12-25T16:01:23+08:00 [warning] counter_reset: pub_ok_cnt 24902->1 (possible reboot)
+2026-12-25T16:01:24+08:00 [info] health_recovered: 数据流恢复正常 (中断 113.7s，该时段未计时)
+2026-12-25T16:01:24+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-25T16:02:08+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 29->30）
+2026-12-25T16:02:10+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 30->31）
+2026-12-25T16:02:11+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.5s)
+2026-12-25T16:02:18+08:00 [warning] counter_reset: pub_ok_cnt 50->1 (possible reboot)
+2026-12-25T16:02:18+08:00 [info] health_recovered: 数据流恢复正常 (中断 7.2s，该时段未计时)
+2026-12-25T16:02:18+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-25T17:07:03+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-25T17:07:18+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (16.9s)
+2026-12-25T17:17:19+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 616 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (617.2s)
+2026-12-25T17:27:19+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1216 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1217.4s)
+2026-12-25T17:37:19+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1816 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1817.7s)
+2026-12-25T17:47:19+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 2416 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (2417.9s)
+2026-12-26T00:25:05+08:00 state initialized: phase=running effective=0
+2026-12-26T00:25:05+08:00 monitor start phase=running effective=0.0
+2026-12-26T00:25:05+08:00 serial opened COM5 @ 115200
+2026-12-26T00:25:09+08:00 [info] health_recovered: 数据流恢复正常 (中断 3.1s，该时段未计时)
+2026-12-26T00:25:09+08:00 [info] test_started: 开始有效计时：串口 pub_feat ok + mqtt_phase=3 均正常
+2026-12-26T00:26:02+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.3s)
+2026-12-26T00:26:18+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.4s)；ISR line stale (20.8s)；pub_feat ok stale (22.9s)
+2026-12-26T00:30:32+08:00 monitor start phase=running effective=51758.0
+2026-12-26T00:30:32+08:00 serial opened COM5 @ 115200
+2026-12-26T00:36:18+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 616 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T00:37:43+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-26T00:37:47+08:00 serial opened COM5 @ 115200
+2026-12-26T00:37:51+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-26T00:38:25+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-26T00:38:33+08:00 [info] health_recovered: 数据流恢复正常 (中断 750.4s，该时段未计时)
+2026-12-26T00:38:33+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T00:45:05+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.1s)
+2026-12-26T00:45:20+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.4s)；ISR line stale (20.5s)；pub_feat ok stale (21.4s)
+2026-12-26T00:45:31+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-26T00:45:38+08:00 [warning] counter_reset: pub_ok_cnt 458->1 (possible reboot)
+2026-12-26T00:45:39+08:00 [info] health_recovered: 数据流恢复正常 (中断 34.4s，该时段未计时)
+2026-12-26T00:45:39+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T00:57:14+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-26T01:02:13+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 3->4）
+2026-12-26T01:02:20+08:00 [warning] counter_reset: pub_ok_cnt 890->1 (possible reboot)
+2026-12-26T01:02:38+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-26T01:02:38+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T01:22:26+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.2s); ISR line stale (5.4s)
+2026-12-26T01:22:41+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.4s)；ISR line stale (20.7s)；pub_feat ok stale (22.6s)
+2026-12-26T01:32:41+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 615 秒。serial line stale (620.5s)；ISR line stale (620.7s)；pub_feat ok stale (622.6s)
+2026-12-26T01:42:42+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1216 秒。serial line stale (1220.9s)；ISR line stale (1221.1s)；pub_feat ok stale (1223.1s)
+2026-12-26T01:52:42+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1816 秒。serial line stale (1821.3s)；ISR line stale (1821.5s)；pub_feat ok stale (1823.4s)
+2026-12-26T02:02:43+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 2416 秒。serial line stale (2421.6s)；ISR line stale (2421.8s)；pub_feat ok stale (2423.7s)
+2026-12-26T02:12:43+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 3016 秒。serial line stale (3021.6s)；ISR line stale (3021.8s)；pub_feat ok stale (3023.8s)
+2026-12-26T02:22:43+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 3617 秒。serial line stale (3622.1s)；ISR line stale (3622.3s)；pub_feat ok stale (3624.2s)
+2026-12-26T02:32:43+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 4217 秒。serial line stale (4222.4s)；ISR line stale (4222.6s)；pub_feat ok stale (4224.6s)
+2026-12-26T02:42:43+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 4817 秒。serial line stale (4822.5s)；ISR line stale (4822.7s)；pub_feat ok stale (4824.6s)
+2026-12-26T02:52:44+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 5418 秒。serial line stale (5422.9s)；ISR line stale (5423.1s)；pub_feat ok stale (5425.0s)
+2026-12-26T03:02:44+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 6018 秒。serial line stale (6023.0s)；ISR line stale (6023.2s)；pub_feat ok stale (6025.1s)
+2026-12-26T03:12:44+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 6618 秒。serial line stale (6623.4s)；ISR line stale (6623.7s)；pub_feat ok stale (6625.6s)
+2026-12-26T03:22:45+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 7219 秒。serial line stale (7223.9s)；ISR line stale (7224.1s)；pub_feat ok stale (7226.0s)
+2026-12-26T03:32:45+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 7819 秒。serial line stale (7824.2s)；ISR line stale (7824.5s)；pub_feat ok stale (7826.4s)
+2026-12-26T03:42:45+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 8419 秒。serial line stale (8424.4s)；ISR line stale (8424.6s)；pub_feat ok stale (8426.5s)
+2026-12-26T03:52:46+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 9020 秒。serial line stale (9024.7s)；ISR line stale (9024.9s)；pub_feat ok stale (9026.8s)
+2026-12-26T04:02:46+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 9620 秒。serial line stale (9625.1s)；ISR line stale (9625.3s)；pub_feat ok stale (9627.2s)
+2026-12-26T04:12:46+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 10220 秒。serial line stale (10225.4s)；ISR line stale (10225.6s)；pub_feat ok stale (10227.5s)
+2026-12-26T04:22:47+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 10821 秒。serial line stale (10825.7s)；ISR line stale (10826.0s)；pub_feat ok stale (10827.9s)
+2026-12-26T04:32:47+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 11421 秒。serial line stale (11426.2s)；ISR line stale (11426.4s)；pub_feat ok stale (11428.3s)
+2026-12-26T04:42:47+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 12021 秒。serial line stale (12026.4s)；ISR line stale (12026.7s)；pub_feat ok stale (12028.6s)
+2026-12-26T04:52:48+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 12622 秒。serial line stale (12626.7s)；ISR line stale (12626.9s)；pub_feat ok stale (12628.8s)
+2026-12-26T05:02:48+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 13222 秒。serial line stale (13226.7s)；ISR line stale (13226.9s)；pub_feat ok stale (13228.8s)
+2026-12-26T05:12:48+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 13822 秒。serial line stale (13826.9s)；ISR line stale (13827.2s)；pub_feat ok stale (13829.1s)
+2026-12-26T05:22:48+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 14422 秒。serial line stale (14427.1s)；ISR line stale (14427.3s)；pub_feat ok stale (14429.2s)
+2026-12-26T05:32:48+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15022 秒。serial line stale (15027.2s)；ISR line stale (15027.4s)；pub_feat ok stale (15029.3s)
+2026-12-26T05:42:49+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15622 秒。serial line stale (15627.6s)；ISR line stale (15627.8s)；pub_feat ok stale (15629.7s)
+2026-12-26T05:52:49+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 16223 秒。serial line stale (16227.7s)；ISR line stale (16227.9s)；pub_feat ok stale (16229.8s)
+2026-12-26T06:02:49+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 16823 秒。serial line stale (16827.9s)；ISR line stale (16828.1s)；pub_feat ok stale (16830.0s)
+2026-12-26T06:12:49+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 17423 秒。serial line stale (17428.1s)；ISR line stale (17428.3s)；pub_feat ok stale (17430.2s)
+2026-12-26T06:22:49+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 18023 秒。serial line stale (18028.4s)；ISR line stale (18028.6s)；pub_feat ok stale (18030.5s)
+2026-12-26T06:32:50+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 18623 秒。serial line stale (18628.6s)；ISR line stale (18628.8s)；pub_feat ok stale (18630.7s)
+2026-12-26T06:42:50+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 19224 秒。serial line stale (19228.9s)；ISR line stale (19229.1s)；pub_feat ok stale (19231.0s)
+2026-12-26T06:52:50+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 19824 秒。serial line stale (19829.4s)；ISR line stale (19829.6s)；pub_feat ok stale (19831.5s)
+2026-12-26T07:02:51+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 20425 秒。serial line stale (20429.8s)；ISR line stale (20430.0s)；pub_feat ok stale (20432.0s)
+2026-12-26T07:12:51+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 21025 秒。serial line stale (21030.2s)；ISR line stale (21030.4s)；pub_feat ok stale (21032.4s)
+2026-12-26T07:22:51+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 21625 秒。serial line stale (21630.5s)；ISR line stale (21630.7s)；pub_feat ok stale (21632.6s)
+2026-12-26T07:32:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 22225 秒。serial line stale (22230.6s)；ISR line stale (22230.8s)；pub_feat ok stale (22232.7s)
+2026-12-26T07:42:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 22826 秒。serial line stale (22830.8s)；ISR line stale (22831.0s)；pub_feat ok stale (22832.9s)
+2026-12-26T07:52:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 23426 秒。serial line stale (23430.9s)；ISR line stale (23431.1s)；pub_feat ok stale (23433.0s)
+2026-12-26T08:02:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 24026 秒。serial line stale (24031.3s)；ISR line stale (24031.5s)；pub_feat ok stale (24033.4s)
+2026-12-26T08:12:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 24626 秒。serial line stale (24631.3s)；ISR line stale (24631.5s)；pub_feat ok stale (24633.4s)
+2026-12-26T08:22:52+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 25226 秒。serial line stale (25231.5s)；ISR line stale (25231.7s)；pub_feat ok stale (25233.6s)
+2026-12-26T08:32:53+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 25827 秒。serial line stale (25832.0s)；ISR line stale (25832.2s)；pub_feat ok stale (25834.1s)
+2026-12-26T08:42:53+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 26427 秒。serial line stale (26432.3s)；ISR line stale (26432.5s)；pub_feat ok stale (26434.4s)
+2026-12-26T08:52:54+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 27028 秒。serial line stale (27032.7s)；ISR line stale (27032.9s)；pub_feat ok stale (27034.8s)
+2026-12-26T09:02:54+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 27628 秒。serial line stale (27632.9s)；ISR line stale (27633.1s)；pub_feat ok stale (27635.0s)
+2026-12-26T09:06:26+08:00 monitor start phase=running effective=54031.9
+2026-12-26T09:06:26+08:00 serial opened COM5 @ 115200
+2026-12-26T09:12:54+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 28228 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T09:22:55+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 28829 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T09:32:55+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 29429 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T09:42:55+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 30029 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T09:52:55+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 30629 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:02:56+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 31230 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:12:56+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 31830 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:22:57+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 32431 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:32:57+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 33031 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:42:57+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 33631 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T10:52:58+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 34231 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:02:58+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 34832 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:12:58+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 35432 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:22:58+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 36032 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:32:59+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 36633 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:42:59+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 37233 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T11:52:59+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 37833 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:02:59+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 38433 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:13:00+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 39034 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:23:00+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 39634 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:33:00+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 40234 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:43:00+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 40834 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T12:53:01+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 41435 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:03:01+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 42035 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:13:02+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 42635 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:23:02+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 43236 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:33:02+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 43836 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:43:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 44436 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T13:53:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 45036 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:03:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 45637 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:13:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 46237 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:23:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 46837 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:33:03+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 47437 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:43:04+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 48038 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T14:53:04+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 48638 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T15:03:04+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 49238 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T15:13:05+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 49839 秒。serial line stale；mqtt_phase=-1 (expect 3)；ISR line stale；pub_feat ok stale
+2026-12-26T15:14:08+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-26T15:14:38+08:00 serial opened COM5 @ 115200
+2026-12-26T15:14:46+08:00 [info] health_recovered: 数据流恢复正常 (中断 49940.0s，该时段未计时)
+2026-12-26T15:14:46+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T15:23:59+08:00 [warning] monitor_restart: collector restarted; downtime is not counted
+2026-12-26T15:23:59+08:00 monitor start phase=running effective=104523.4
+2026-12-26T15:23:59+08:00 serial opened COM5 @ 115200
+2026-12-26T15:24:01+08:00 [info] health_recovered: 数据流恢复正常 (中断 1.5s，该时段未计时)
+2026-12-26T15:24:01+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T15:35:45+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-26T15:36:40+08:00 [alert] chunk_fail_increased: CHUNK total_fail 0->5
+2026-12-26T15:50:35+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-26T15:50:42+08:00 [warning] counter_reset: pub_ok_cnt 1550->1 (possible reboot)
+2026-12-26T15:50:48+08:00 [warning] counter_reset: chunk_fail 5->0 (possible reboot)
+2026-12-26T15:50:52+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-26T15:50:52+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T17:20:27+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-26T17:26:59+08:00 [alert] chunk_fail_increased: CHUNK total_fail 0->2
+2026-12-26T19:00:09+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-26T19:00:45+08:00 serial opened COM5 @ 115200
+2026-12-26T19:00:47+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-26T19:01:18+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-26T19:14:41+08:00 [warning] counter_reset: pub_ok_cnt 6830->1 (possible reboot)
+2026-12-26T19:14:44+08:00 [warning] counter_reset: chunk_fail 2->0 (possible reboot)
+2026-12-26T19:15:05+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-26T19:15:05+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T19:32:31+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.1s); ISR line stale (5.1s)
+2026-12-26T19:32:46+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.4s)；ISR line stale (20.4s)；pub_feat ok stale (22.0s)
+2026-12-26T19:42:46+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 615 秒。serial line stale (620.6s)；ISR line stale (620.6s)；pub_feat ok stale (622.2s)
+2026-12-26T19:52:47+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1216 秒。serial line stale (1221.1s)；ISR line stale (1221.1s)；pub_feat ok stale (1222.7s)
+2026-12-26T19:53:56+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-26T19:54:10+08:00 serial opened COM5 @ 115200
+2026-12-26T19:54:11+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 3->4）
+2026-12-26T19:54:18+08:00 [warning] counter_reset: pub_ok_cnt 1260->1 (possible reboot)
+2026-12-26T19:54:19+08:00 [info] health_recovered: 数据流恢复正常 (中断 1308.1s，该时段未计时)
+2026-12-26T19:54:19+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T21:28:55+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.0s)
+2026-12-26T21:28:56+08:00 [info] health_recovered: 数据流恢复正常 (中断 1.5s，该时段未计时)
+2026-12-26T21:28:56+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T21:30:52+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-26T21:30:57+08:00 [info] health_recovered: 数据流恢复正常 (中断 5.1s，该时段未计时)
+2026-12-26T21:30:57+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T21:32:36+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-26T21:32:46+08:00 [info] health_recovered: 数据流恢复正常 (中断 9.2s，该时段未计时)
+2026-12-26T21:32:46+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-26T23:10:07+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-26T23:13:17+08:00 [alert] chunk_fail_increased: CHUNK total_fail 0->1
+2026-12-27T00:05:56+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 4->5）
+2026-12-27T00:06:04+08:00 [warning] counter_reset: pub_ok_cnt 14121->1 (possible reboot)
+2026-12-27T00:06:09+08:00 [warning] counter_reset: chunk_fail 1->0 (possible reboot)
+2026-12-27T00:06:20+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-27T00:06:20+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T00:56:11+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-27T00:56:49+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-27T01:01:18+08:00 serial opened COM5 @ 115200
+2026-12-27T01:01:19+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 5->6）
+2026-12-27T01:01:27+08:00 [warning] counter_reset: pub_ok_cnt 3602->1 (possible reboot)
+2026-12-27T01:01:48+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-27T01:01:48+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T14:53:48+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-27T14:54:02+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-27T14:54:44+08:00 serial opened COM5 @ 115200
+2026-12-27T14:54:51+08:00 [warning] counter_reset: pub_ok_cnt 59183->1 (possible reboot)
+2026-12-27T14:55:14+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-27T14:55:14+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T19:18:07+08:00 serial read error: SerialException("ClearCommError failed (OSError(22, '函数不正确。', None, 1))")
+2026-12-27T19:18:08+08:00 [warning] valid_lost: 有效计时中断: serial line stale (8298.6s); ISR line stale (8298.6s); pub_feat ok stale (8299.1s)
+2026-12-27T19:18:10+08:00 serial opened COM5 @ 115200
+2026-12-27T19:18:12+08:00 [info] health_recovered: 数据流恢复正常 (中断 5.2s，该时段未计时)
+2026-12-27T19:18:12+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T19:18:12+08:00 [warning] counter_reset: pub_ok_cnt 8880->11 (possible reboot)
+2026-12-27T19:26:56+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-27T19:27:12+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.2s)
+2026-12-27T19:37:12+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 615 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (617.3s)
+2026-12-27T19:39:20+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 6->7）
+2026-12-27T19:39:28+08:00 [warning] counter_reset: pub_ok_cnt 626->1 (possible reboot)
+2026-12-27T19:39:28+08:00 [info] health_recovered: 数据流恢复正常 (中断 751.8s，该时段未计时)
+2026-12-27T19:39:28+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T19:43:18+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.2s)
+2026-12-27T19:43:33+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (19.7s)；ISR line stale (20.5s)；pub_feat ok stale (20.7s)
+2026-12-27T19:43:44+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 7->8）
+2026-12-27T19:43:52+08:00 [warning] counter_reset: pub_ok_cnt 266->1 (possible reboot)
+2026-12-27T19:43:53+08:00 [info] health_recovered: 数据流恢复正常 (中断 34.7s，该时段未计时)
+2026-12-27T19:43:53+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T19:50:06+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-27T19:50:21+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.8s)
+2026-12-27T19:51:45+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 8->9）
+2026-12-27T19:52:12+08:00 [warning] counter_reset: pub_ok_cnt 443->1 (possible reboot)
+2026-12-27T19:52:13+08:00 [info] health_recovered: 数据流恢复正常 (中断 127.7s，该时段未计时)
+2026-12-27T19:52:13+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T19:55:00+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.1s); ISR line stale (5.5s)
+2026-12-27T19:55:15+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.4s)；ISR line stale (20.8s)；pub_feat ok stale (21.2s)
+2026-12-27T19:55:26+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 9->10）
+2026-12-27T19:55:34+08:00 [warning] counter_reset: pub_ok_cnt 193->1 (possible reboot)
+2026-12-27T19:55:34+08:00 [info] health_recovered: 数据流恢复正常 (中断 34.2s，该时段未计时)
+2026-12-27T19:55:34+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T20:25:52+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.1s); ISR line stale (5.1s)
+2026-12-27T20:26:07+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.3s)；ISR line stale (20.3s)；pub_feat ok stale (21.3s)
+2026-12-27T20:26:18+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 10->11）
+2026-12-27T20:26:18+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-27T20:26:35+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-27T20:26:35+08:00 [info] health_recovered: 数据流恢复正常 (中断 42.7s，该时段未计时)
+2026-12-27T22:50:34+08:00 serial opened COM5 @ 115200
+2026-12-27T22:50:40+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 11->12）
+2026-12-27T22:51:01+08:00 [warning] counter_reset: pub_ok_cnt 2147->1 (possible reboot)
+2026-12-27T22:51:17+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-27T22:51:17+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T22:52:44+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.0s); ISR line stale (5.0s)
+2026-12-27T22:52:59+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.2s)；ISR line stale (20.2s)；pub_feat ok stale (21.3s)
+2026-12-27T22:53:10+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 12->13）
+2026-12-27T22:53:18+08:00 [info] health_recovered: 数据流恢复正常 (中断 34.5s，该时段未计时)
+2026-12-27T22:53:18+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-27T22:53:18+08:00 [warning] counter_reset: pub_ok_cnt 119->1 (possible reboot)
+2026-12-27T23:25:38+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-27T23:32:56+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 13->14）
+2026-12-27T23:35:05+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 14->15）
+2026-12-27T23:35:13+08:00 [warning] counter_reset: pub_ok_cnt 2352->1 (possible reboot)
+2026-12-27T23:35:16+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-27T23:35:16+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T10:12:15+08:00 [warning] valid_lost: 有效计时中断: serial line stale (29948.6s); ISR line stale (29948.6s); pub_feat ok stale (29950.2s)
+2026-12-28T10:12:15+08:00 serial read error: SerialException("ClearCommError failed (OSError(22, '函数不正确。', None, 1))")
+2026-12-28T10:12:30+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial closed；serial line stale (29963.9s)；ISR line stale (29963.9s)；pub_feat ok stale (29965.5s)
+2026-12-28T10:12:49+08:00 serial opened COM5 @ 115200
+2026-12-28T10:12:49+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 15->16）
+2026-12-28T10:12:58+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 16->17）
+2026-12-28T10:13:32+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 17->18）
+2026-12-28T10:13:40+08:00 [warning] counter_reset: pub_ok_cnt 9794->1 (possible reboot)
+2026-12-28T10:13:40+08:00 [info] health_recovered: 数据流恢复正常 (中断 85.2s，该时段未计时)
+2026-12-28T10:13:40+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T10:17:01+08:00 [warning] valid_lost: 有效计时中断: ISR line stale (5.1s)
+2026-12-28T10:17:16+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (19.9s)；ISR line stale (20.3s)；pub_feat ok stale (21.8s)
+2026-12-28T10:17:58+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 18->19）
+2026-12-28T10:18:05+08:00 [warning] counter_reset: pub_ok_cnt 230->1 (possible reboot)
+2026-12-28T10:18:06+08:00 [info] health_recovered: 数据流恢复正常 (中断 65.5s，该时段未计时)
+2026-12-28T10:18:06+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T10:21:26+08:00 [warning] monitor_restart: collector restarted; downtime is not counted
+2026-12-28T10:21:26+08:00 monitor start phase=running effective=197505.9
+2026-12-28T10:21:26+08:00 serial opened COM5 @ 115200
+2026-12-28T10:21:27+08:00 [info] health_recovered: 数据流恢复正常 (中断 1.0s，该时段未计时)
+2026-12-28T10:21:27+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T11:00:09+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-28T11:02:26+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-28T11:02:26+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T11:15:20+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-28T11:19:34+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-28T12:29:19+08:00 serial opened COM5 @ 115200
+2026-12-28T12:29:20+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-28T12:29:52+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-28T12:30:24+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-28T12:30:32+08:00 [warning] counter_reset: pub_ok_cnt 4139->1 (possible reboot)
+2026-12-28T12:30:55+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-28T12:30:55+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T13:02:21+08:00 [warning] valid_lost: 有效计时中断: serial line stale (5.1s); ISR line stale (5.1s)
+2026-12-28T13:02:36+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。serial line stale (20.3s)；ISR line stale (20.4s)；pub_feat ok stale (20.3s)
+2026-12-28T13:02:49+08:00 serial read error: SerialException("ClearCommError failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-28T13:03:23+08:00 serial opened COM5 @ 115200
+2026-12-28T13:03:25+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 3->4）
+2026-12-28T13:03:33+08:00 [warning] counter_reset: pub_ok_cnt 2255->1 (possible reboot)
+2026-12-28T13:03:34+08:00 [info] health_recovered: 数据流恢复正常 (中断 72.7s，该时段未计时)
+2026-12-28T13:03:34+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T17:52:12+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-28T17:52:27+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (17.8s)
+2026-12-28T18:02:28+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 616 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (618.1s)
+2026-12-28T18:12:28+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1216 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1218.4s)
+2026-12-28T18:22:28+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 1816 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (1818.8s)
+2026-12-28T18:32:29+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 2417 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (2419.3s)
+2026-12-28T18:42:29+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 3017 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (3019.8s)
+2026-12-28T18:52:30+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 3618 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (3620.2s)
+2026-12-28T19:02:30+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 4218 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (4220.2s)
+2026-12-28T19:12:30+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 4818 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (4820.6s)
+2026-12-28T19:22:30+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 5418 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (5420.9s)
+2026-12-28T19:30:36+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 4->5）
+2026-12-28T19:30:43+08:00 [warning] counter_reset: pub_ok_cnt 20508->1 (possible reboot)
+2026-12-28T19:30:44+08:00 [info] health_recovered: 数据流恢复正常 (中断 5911.8s，该时段未计时)
+2026-12-28T19:30:44+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T20:35:57+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-28T20:36:12+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (20.3s)
+2026-12-28T20:40:18+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 5->6）
+2026-12-28T20:40:27+08:00 [info] health_recovered: 数据流恢复正常 (中断 269.7s，该时段未计时)
+2026-12-28T20:40:27+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T20:40:27+08:00 [warning] counter_reset: pub_ok_cnt 4622->1 (possible reboot)
+2026-12-28T21:47:19+08:00 [alert] chunk_fail_increased: CHUNK total_fail 0->4
+2026-12-28T21:47:20+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-28T21:47:35+08:00 [alert] invalid_sustained: Topic4 长稳测试异常：有效数据已中断 15 秒。mqtt_phase=2 (expect 3)；pub_feat ok stale (19.9s)
+2026-12-28T21:51:28+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 6->7）
+2026-12-28T21:51:37+08:00 [warning] counter_reset: pub_ok_cnt 4742->1 (possible reboot)
+2026-12-28T21:51:37+08:00 [info] health_recovered: 数据流恢复正常 (中断 257.6s，该时段未计时)
+2026-12-28T21:51:37+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-28T21:51:42+08:00 [warning] counter_reset: chunk_fail 4->0 (possible reboot)
+2026-12-28T23:13:35+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-29T12:28:41+08:00 monitor start phase=paused effective=232650.4
+2026-12-29T12:32:12+08:00 serial opened COM5 @ 115200
+2026-12-29T12:32:52+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-29T12:32:52+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T12:51:32+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-29T13:04:08+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 0->1）
+2026-12-29T13:04:16+08:00 [warning] counter_reset: pub_ok_cnt 1452->1 (possible reboot)
+2026-12-29T13:04:28+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-29T13:04:28+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T15:44:50+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 1->2）
+2026-12-29T15:44:52+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=1 (expect 3)
+2026-12-29T15:44:58+08:00 [warning] counter_reset: pub_ok_cnt 11402->1 (possible reboot)
+2026-12-29T15:44:58+08:00 [info] health_recovered: 数据流恢复正常 (中断 6.2s，该时段未计时)
+2026-12-29T15:44:58+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T16:05:28+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 2->3）
+2026-12-29T16:05:30+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=1 (expect 3)
+2026-12-29T16:05:35+08:00 [warning] counter_reset: pub_ok_cnt 1453->1 (possible reboot)
+2026-12-29T16:05:36+08:00 [info] health_recovered: 数据流恢复正常 (中断 6.1s，该时段未计时)
+2026-12-29T16:05:36+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T16:08:05+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-29T16:16:45+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-29T16:16:45+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T16:48:11+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-29T17:56:38+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-29T19:41:09+08:00 serial opened COM5 @ 115200
+2026-12-29T19:41:09+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 3->4）
+2026-12-29T19:41:12+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 4->5）
+2026-12-29T19:41:34+08:00 [alert] reboot_detected: 检测到板端重启（boot_count 5->6）
+2026-12-29T19:42:10+08:00 serial read error: SerialException("GetOverlappedResult failed (PermissionError(13, '拒绝访问。', None, 5))")
+2026-12-29T19:42:24+08:00 serial opened COM5 @ 115200
+2026-12-29T21:31:32+08:00 monitor start phase=paused effective=246660.6
+2026-12-29T21:31:32+08:00 serial opened COM5 @ 115200
+2026-12-29T21:31:47+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-29T21:31:47+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T22:25:54+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-29T22:25:59+08:00 [info] health_recovered: 数据流恢复正常 (中断 5.1s，该时段未计时)
+2026-12-29T22:25:59+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T23:23:13+08:00 [alert] chunk_fail_increased: CHUNK total_fail 0->5
+2026-12-29T23:23:17+08:00 [warning] valid_lost: 有效计时中断: mqtt_phase=2 (expect 3)
+2026-12-29T23:23:18+08:00 [info] health_recovered: 数据流恢复正常 (中断 1.0s，该时段未计时)
+2026-12-29T23:23:18+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-29T23:45:18+08:00 [info] paused: 用户暂停：计时冻结
+2026-12-30T11:02:43+08:00 monitor start phase=paused effective=254668.3
+2026-12-30T11:02:43+08:00 serial opened COM5 @ 115200
+2026-12-30T11:03:51+08:00 [info] resumed: 用户继续：已确认串口数据流正常，开新测试段
+2026-12-30T11:03:51+08:00 [info] valid_resumed: 数据流恢复，开始新的有效计时段
+2026-12-30T12:19:23+08:00 [info] target_reached: 累计有效测试时长达到 72:00:00；自动停止计时
+2026-12-30T12:19:23+08:00 monitor stopped

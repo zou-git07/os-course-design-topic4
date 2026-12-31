@@ -15,7 +15,7 @@
 系统严格跑通真实端云通信链路，不做任何通信层 Mock：
 1. **设备端（BearPi-Pico H3863）**：运行 OpenHarmony 轻量系统（Huawei LiteOS v208.5.0），通过 2.4 GHz Wi-Fi 接入互联网，基于 mbedTLS（TLS 1.2，`ECDHE-RSA-AES128-GCM-SHA256`）与 Paho MQTT 客户端经 8883 端口真实连接华为云 IoTDA（实例 `e3a04f52-e01e-42e2-b2bf-5691246ed9bc`，域名 `0f7b790e68.st1.iotda-device.cn-north-4.myhuaweicloud.com`），向 `$oc/devices/{device_id}/sys/properties/report` 主题上报 `VibrationMonitor` 服务属性。
 2. **云端（华为云 IoTDA）**：在产品 `SmartHome`（Product ID: `6af680797f2e6c302fad01ef`）下保留原有 `HomeControl` 服务，新增 `VibrationMonitor` 服务（含 `mean`、`rms`、`peak_to_peak`、`dom_freq`、`dom_amp`、`hf_energy`、`alarm`、`sample_rate`、`wave_frame_id`、`wave_chunk_idx`、`wave_chunk_total`、`wave_chunk_data` 共 12 个属性），通过设备影子保存最新状态并对外提供 REST API。
-3. **查询端（移动端/Web HTTP 客户端）**：因本组未持有《移动开发技术》原生 App 工程（已在报告中明确说明并按任务书第 3 页规范报备），采用纯 Python HTTP 后端 + 手机自适应 HTML5 前端（`mobile_web/`），通过华为云 IAM Token 鉴权真实调用 IoTDA 应用侧接口 `GET /v5/iot/{project_id}/devices/{device_id}/shadow`，实时绘制 RMS/高频能量趋势曲线并完成 8 片原始波形分片重组与时域波形渲染。
+3. **查询端（移动端/Web HTTP 客户端）**：因本组未持有《移动开发技术》原生 App 工程（已在报告中明确说明并按任务书第 3 页规范报备），采用纯 Python HTTP 后端 + 手机自适应 HTML5 前端（`mobile_web/`），通过华为云 **AK/SK 派生签名（V11-HMAC-SHA256 / HKDF-SHA256）** 鉴权真实调用 IoTDA 应用侧接口 `GET /v5/iot/{project_id}/devices/{device_id}/shadow`（保留 IAM Token 方式作为备用），实时绘制 RMS/高频能量趋势曲线并完成 8 片原始波形分片重组与时域波形渲染。
 
 ---
 
@@ -62,19 +62,19 @@
 ### 4.2 四项优化关键代码改造说明
 1. **优化 1（Commit `6a5d6b8`）**：`sample_timer_isr()` 中仅完成样本生成与数组写入，满 256 点时调用 `osSemaphoreRelease(g_frame_ready_sem)` 唤醒 `t4_ctrl`；`topic4_vibration.c` 中采用 256 点预计算正弦查表 + 原地 Radix-2 DIT FFT（零 `libm` 依赖），将单帧计算从 ~4040 μs 降至 **388.6 μs**（< 1000 μs 采样周期），同时在 2000 Hz 高负载下仍保持 `416 μs < 500 μs`、`dropped = 0`。
 2. **优化 2（Commit `442c876`）**：定义静态双缓冲 `static int16_t g_pingpong_buf[2][256]` 与 4 槽静态特征池 `g_feat_pool[4]`。中断写入 `g_isr_buf_idx`，满帧后 `g_ready_buf_idx = wr_slot; g_isr_buf_idx = wr_slot ^ 1U;`，与计算读槽完全物理隔离，全程无任何 `malloc/LOS_MemAlloc` 调用。
-3. **优化 3（Commit `f902ae5`）**：基于 LiteOS `LOS_TaskInfoGet()` 实测高水位（`t4_ctrl` 峰值 `2212 B`，`t4_mqtt` 峰值 `3328 B`），将两任务栈由基线 `8192 B + 12288 B = 20480 B` 核算优化为 **`4096 B (0x1000)` + `6656 B (0x1A00)` = `10752 B`**，节省 **9,728 B（47.5%）SRAM**，且两任务实测峰值占比分别稳定在 **54.0%** 和 **50.0%**（均严格 ≤ 70%）。
+3. **优化 3（Commit `f902ae5`）**：基于 LiteOS `LOS_TaskInfoGet()` 实测高水位（`t4_ctrl` 峰值 `2212 B`，`t4_mqtt` 峰值 `3328 B`），将两任务栈由基线 `8192 B + 12288 B = 20480 B` 核算优化为 **`4096 B (0x1000)` + `6656 B (0x1A00)` = `10752 B`**，节省 **9,728 B（47.5%）SRAM**。优化阶段短测中两任务峰值占比曾测得 **54.0%** 和 **50.0%**；但 72 h 长稳复测中 `t4_mqtt` 峰值达到 5812/6656 B（87.3%），**未保持 ≤70%**，详见 7.3。
 4. **优化 4（Commit `b57156e`）**：原始波形按 32 点/片拆分为 8 片（定长 HEX + `:XOR2` 校验尾），所有特征值与分片 JSON 统一复用唯一静态发送缓冲 `static char g_shared_tx_buf[384]`（实测固定地址 `0xa2b444`），每片载荷仅 `275 B`，间隔 350 ms 流式上报华为云 IoTDA，彻底消除 +81 KB 堆尖峰。
 
 ---
 
 ## 五、优化前后定量对比与验收结论
 
-完整对比数据见 [optimization_comparison.md](optimization_comparison.md)。全部 5 项验收指标达成情况汇总如下：
+完整对比数据见 [optimization_comparison.md](optimization_comparison.md)。优化阶段的 5 项指标实测与验收情况如下（长稳复测暴露的新增偏差见第七章）：
 - **单帧特征计算时间 ≤ 采样周期**：实测平均 **`388.6 μs`**（最大 `731 μs`）< `1000 μs`（1 kHz），甚至在 2 kHz（`500 μs`）下亦保持 `416 μs` 达标。
 - **内存峰值波动 ≤ ±5%**：实测堆使用范围 `181,076 ~ 186,664 B`，全周期波动 **`1.05% ~ 3.08%`**，动态申请 `0` 次，远优于 ±5% 指标。
-- **分片上传重组成功率 100%**：实测连续 7 帧 × 8 片 = **`56 / 56` 片全部 `PUBLISH rc: 0`** 且附 `:XOR2` 校验，重组率 **100%**。
-- **任务栈实测峰值 ≤ 分配值 70%**：`t4_ctrl` = **`54.0%`**（`2212/4096 B`），`t4_mqtt` = **`50.0%`**（`3328/6656 B`），`ovf = 0`。
-- **长稳运行 72 h 不中断、不掉线**：按任务书第七章（一）第 6 条，允许在课外或实验室持续通电（或分段累计总时长 ≥ 72 h）以设备端串口日志时间戳与华为云 IoTDA 历史记录为证据。可使用仓库自带的 `tools/serial_capture.py --duration 0 --out logs/longrun_seg1.log` 进行分段挂机留证，在报告提交前填入各段起止时间与累计时长即可。
+- **分片上传重组（优化阶段验证）**：连续 7 帧 × 8 片 = **`56 / 56` 片全部 `PUBLISH rc: 0`** 且附 `:XOR2` 校验，重组率 **100%**；后续长稳期间另出现 5 次 `CHUNK total_fail` 增量告警（合计 +17 片），详见 7.3。
+- **任务栈实测峰值（优化阶段短测）**：`t4_ctrl` = **`54.0%`**（`2212/4096 B`），`t4_mqtt` = **`50.0%`**（`3328/6656 B`），`ovf = 0`；72 h 长稳复测中 `t4_mqtt` 峰值达 87.3%，**未持续满足该指标**，详见 7.3。
+- **长稳运行 72 h**：按任务书第七章（一）第 6 条，以设备端串口日志时间戳与华为云 IoTDA 历史记录为证据、允许分段累计。实际结果见第七章；本次为分段累计达成，并非连续 72 h 无中断，并包含一条已披露的云端补记。
 
 ---
 
@@ -95,5 +95,41 @@
 | 11. 优化 4 | `perf(opt-4): implement fixed 8x32 chunked waveform upload with reusable static TX buffer` | 8×32 固定分片 + 384 B 静态发送缓冲复用 + `:XOR2` 校验 |
 | 12. 查询端 | `feat(mobile-web): add responsive Huawei Cloud IoTDA REST API viewer...` | 真实华为云 IoTDA Shadow HTTP 客户端与分片波形重组可视化 |
 | 13. 证据与文档 | `docs: add hardware test logs, fault table, comparison table and report draft` | 汇总全部 6 份真机实测原始日志与课程设计文档 |
+
+---
+
+## 七、长稳测试（72 小时累计有效）
+
+### 7.1 目标、有效口径与证据链
+
+按任务书第七章（一）第 6 条，本课题以累计有效时长达到 **72:00:00（259200 s）** 为长稳目标，允许在课外或实验室持续通电（或分段累计总时长 ≥ 72 h），并以设备端串口日志时间戳与华为云 IoTDA 历史记录为证据。
+
+长稳监测器定义的“有效”须同时满足：采集器存活并读取 COM5；最近 15 秒内出现 `[T4][MQTT] pub_feat ok`；最近 5 秒内出现 `[T4][ISR] ... mqtt_phase=3`；测试处于 `running` 且非完成状态。串口断流、`mqtt_phase` 非 3、`pub_feat ok` 过期或用户暂停时，`effective_seconds` 冻结，恢复后另开有效段。`logs/longrun/state.json` 是累计时长的权威记录；每 10 秒采样写入 `logs/longrun/daily/YYYY-MM-DD.jsonl`，带时间戳的原始串口写入 `logs/longrun/serial/YYYY-MM-DD.log`，状态变化写入 `events.jsonl`，每日截图与汇总在 `screenshots/`、`daily/*.md`。
+
+**云端补记（经用户确认的特别口径）**：2026-12-26 01:22:26–15:14:46 串口采集缺失，但云端仍持续更新。基于 `daily/2026-12-26.jsonl` 的统计，该窗口 4901 条采样中 4897 条云端 `ONLINE`；影子 `event_time` 有 4892 个不同值，最大采样滞后 33.8 秒，4 条轮询失败。经用户确认，该段以云端记录代替串口证据，补记 **49,940.0 秒**（`state.json` 的 `cloud_credits`），原始串口、daily 与 events 未修改；详见 `logs/longrun/CLOUD_CREDIT.md`。
+
+> **脚注：12/26 01:22–15:14 按华为云 IoTDA 历史记录计为有效。**
+
+### 7.2 实测结果
+
+- **起止**：有效计时起点为 2026-12-24 13:03:32（Asia/Shanghai）；2026-12-30 12:19:23 达到目标，`phase=completed`、`effective_seconds=259200.000`、`remaining_seconds=0`，监测器自动冻结计时并停止采集。
+- **墙钟历时**：143:15:51（515751 s）。其中累计有效 72:00:00；未计入 256551 s，含用户暂停 18 次共 179639 s（49:53:59），以及串口/MQTT 中断、板端重启、电脑休眠/重启等其余时段 76912 s（21:21:52）。
+- **有效时长构成**：串口证据支持 **209260 s（58:07:40）**，云端补记 **49940 s（13:52:20）**。若不采用该云端补记，串口单独支持的有效时长为 58:07:40。
+- **事件统计**：`valid_lost` 32 次、用户 `paused/resumed` 各 18 次、`monitor_restart` 3 次、`reboot_detected` 70 条（含同一重启的重复告警）；未出现 `dropped_increased` 或 `alarm_asserted` 事件，`CHUNK total_fail` 增量告警 5 次（合计 +17 片）。
+- **最终快照**：云端 `ONLINE`，影子 `event_time=20261230T041915Z`（12:19:15）；`mqtt_phase=3`、`dropped=0`、`alarm=0`、`frame=18084`、`mem_free=174856`、`t4_mqtt` 栈余量 1380 B。
+- **证据清单**：`state.json`；`daily/2026-12-24.jsonl`–`2026-12-30.jsonl` 与 7 份 `daily/*.md`；`serial/2026-12-24.log`–`2026-12-30.log` 共 7 份原始串口日志；`events.jsonl`；`screenshots/` 共 18 张，含最终截图 `2026-12-30_123710_final-complete.png`。
+
+![2026-12-30 最终网页与设备影子截图](../logs/longrun/screenshots/2026-12-30_123710_final-complete.png)
+
+### 7.3 异常、偏差与限制
+
+1. **多次中断与重启，不是连续运行**：长稳期间发生多次 MQTT 断线、串口采集中断、板端重启、电脑休眠和重启。主要空档包括 12/26 01:22–15:14（云端补记段）、12/27–12/28 夜间及 12/29 夜间的电脑休眠；`valid_lost` 共 32 次。所有非有效时段均冻结计时，未计入 72 h。
+2. **`state.json` 掉电丢失与恢复**：2026-12-26 00:25 异常断电重启后 `state.json` 丢失并被初始化为 0。依据 `daily/2026-12-25.jsonl` 最后有效值（51758.009 s）、`events.jsonl` 与该时刻前已观测状态重建旧 12 个有效段，并恢复 `pause_count/resume_count`；重置后 00:25:09–00:26:02 的 53.469 s 保守未计入。`daily/2026-12-25.jsonl` 尾部 1915 字节零、`serial/2026-12-25.log` 尾部 657 字节零均已备份后截除，后者恢复为 190900 行、覆盖 09:28:01–17:57:14 的原始串口日志。
+3. **任务栈未持续满足 ≤70% 指标**：对 7 份串口日志共 63007 条 `t4_mqtt` 栈采样统计，高水位范围为 **79.2%–87.3%**，最高 **5812/6656 B（87.3%）**、最小余量 844 B，`ovf` 始终为 0。该结果显著高于第 4.2 节优化阶段短测的 50.0%，也不满足 ≤70% 的验收指标；建议将 `t4_mqtt` 栈扩至 8192–9216 B（或降低 TLS 握手阶段栈占用）后复测。
+4. **其他已记录异常**：出现 5 次 `CHUNK total_fail` 增量告警；云端查询曾因 IAM 密码 401 不可用，后改用 AK/SK 派生签名恢复；个别日期的 09:00/21:00 自动截图因电脑休眠或服务刚启动而缺失/延迟，已补拍或保留当日采样记录。
+
+### 7.4 结论
+
+在明确列出的有效口径与云端补记前提下，监测器于 **2026-12-30 12:19:23** 自动判定累计有效时长达到 **72:00:00** 并停止计时，满足任务书允许的分段累计时长要求。该结果**不能写成“连续 72 小时无中断、无掉线”**：期间有多次暂停、掉线、重启和休眠，且其中 13:52:20 为已披露的云端补记。此外，`t4_mqtt` 栈峰值在长稳复测中超过 70% 目标，是尚未关闭的稳定性风险。
 
 > 注：`fault-5` 的 Git 提交摘要中写的 “768B” 为提交信息笔误，实际代码（`topic4_main.c`）和原始日志（`logs/05_fault5_stack_overflow.log`）中的任务栈均为 `0x600`（1536 B）。
