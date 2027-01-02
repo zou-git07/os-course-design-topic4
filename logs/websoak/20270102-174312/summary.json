@@ -1,0 +1,23 @@
+﻿{
+    "StartTime":  "2027-01-02 17:43:12",
+    "EndTime":  "2027-01-02 21:43:17",
+    "DurationMinutes":  240.08,
+    "IntervalSeconds":  5,
+    "TotalSamples":  2649,
+    "SuccessSamples":  2649,
+    "FailedSamples":  0,
+    "SuccessRatePct":  100,
+    "OutageCount":  0,
+    "OutageTotalSec":  0,
+    "UptimePct":  100,
+    "RestartAttempts":  0,
+    "AlarmEpisodes":  0,
+    "FrameResets":  0,
+    "FirstFrame":  618,
+    "LastFrame":  56508,
+    "FrameMin":  618,
+    "FrameMax":  56508,
+    "AvgRttMs":  425,
+    "P95RttMs":  717,
+    "MaxRttMs":  3476
+}
